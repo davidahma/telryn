@@ -23,7 +23,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-bedrock = ["boto3==1.44.9"]
+bedrock = ["boto3==1.44.13"]
 
 [project.scripts]
 telryn = "telryn.__main__:main"
