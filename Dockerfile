@@ -1,7 +1,7 @@
 ARG RUNTIME_IMAGE=cgr.dev/chainguard/python:latest@sha256:f6e5c2e056393d48fa8afa1ea58a1394db4cd5de1a8f0f48105c8e88fcd4f9d3
 
 # Collect universal Python wheels without executing binaries for the target platform.
-FROM --platform=$BUILDPLATFORM python:3.15.2-slim-trixie@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS dependencies
+FROM --platform=$BUILDPLATFORM python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS dependencies
 COPY requirements-bedrock.txt requirements-container.txt /build/
 # Only universal Python wheels may cross from the build host to the target image.
 RUN python -m pip install --disable-pip-version-check --no-cache-dir --no-compile \
